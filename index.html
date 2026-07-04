@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBARK 最強牛馬 — Whitepaper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+KR:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">
+      <img src="images/nbark-logo.png" alt="NBARK" class="nav-logo-img">
+      <span class="nav-logo-text" data-i18n="nav.logoText">NBARK · 最强牛马</span>
+    </a>
+    <div class="nav-right">
+      <div class="lang-switcher">
+        <button class="lang-btn" onclick="toggleLangMenu()" id="langBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span class="lang-current" id="langCurrent">简体中文</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <ul class="lang-menu" id="langMenu">
+          <li onclick="setLang('zh-CN')">简体中文</li>
+          <li onclick="setLang('zh-TW')">繁體中文</li>
+          <li onclick="setLang('en')">English</li>
+          <li onclick="setLang('ja')">日本語</li>
+          <li onclick="setLang('ko')">한국어</li>
+        </ul>
+      </div>
+      <button class="nav-toggle" aria-label="menu" onclick="toggleMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#abstract" data-i18n="nav.abstract">概述</a></li>
+        <li><a href="#vision" data-i18n="nav.vision">愿景</a></li>
+        <li><a href="#tokenomics" data-i18n="nav.tokenomics">代币机制</a></li>
+        <li><a href="#game" data-i18n="nav.game">牛马博弈</a></li>
+        <li><a href="#liquidity" data-i18n="nav.liquidity">底池设计</a></li>
+        <li><a href="#roadmap" data-i18n="nav.roadmap">路线图</a></li>
+        <li><a href="#security" data-i18n="nav.security">安全声明</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ COVER ============ -->
+<section id="top" class="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-overlay"></div>
+  <div class="cover-content">
+    <div class="cover-logo-wrap">
+      <img src="images/nbark-logo.png" alt="最強牛馬 NBARK" class="cover-logo">
+    </div>
+    <div class="cover-line"></div>
+    <h1 class="cover-title" data-i18n="cover.title">最强牛马</h1>
+    <div class="cover-symbol">NBARK</div>
+    <p class="cover-subtitle" data-i18n="cover.subtitle">向 ARK 国际商学院的每一位贡献者致敬<br>以牛马精神，共筑方舟文明</p>
+    <div class="cover-meta">
+      <div class="meta-item"><span class="meta-label" data-i18n="cover.chain">链</span><span class="meta-val">BNB Chain (BSC)</span></div>
+      <div class="meta-item"><span class="meta-label" data-i18n="cover.supply">总供应量</span><span class="meta-val">13,000,000 NBARK</span></div>
+      <div class="meta-item"><span class="meta-label" data-i18n="cover.pair">交易对</span><span class="meta-val">NBARK / ARK</span></div>
+      <div class="meta-item"><span class="meta-label" data-i18n="cover.version">版本</span><span class="meta-val">V1.0 · 2026.07</span></div>
+      <div class="meta-item meta-item-contract"><span class="meta-label" data-i18n="cover.contract">合约地址</span><span class="meta-val"><code>0x37B31BFDCcDa6995920F4CD9Ca2FC06c86896e9C</code></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABSTRACT ============ -->
+<section id="abstract" class="section">
+  <div class="container">
+    <div class="doc-block reveal">
+      <div class="section-label" data-i18n="abstract.label">01 · 概述</div>
+      <h2 class="section-title" data-i18n="abstract.title">写在前面</h2>
+      <div class="doc-body">
+        <p data-i18n="abstract.p1"><strong>最强牛马（NBARK）</strong> 是一枚诞生于 ARK 国际商学院社群的纪念与权益代币，部署于 BNB Chain（BSC），总供应量固定为 <span class="hl">13,000,000 枚</span>，永不增发。</p>
+        <p data-i18n="abstract.p2">ARK 国际商学院汇聚了一群信仰去中心化文明的方舟公民。他们之中，有人日夜贡献内容，有人推广布道，有人默默技术支持——这群人，就是 ARK 生态里「最强的牛马」。</p>
+        <p data-i18n="abstract.p3">NBARK 的初衷很简单：<strong>感谢商学院每一位付出者</strong>。持有 ARK 的方舟公民，皆可使用 ARK 在 PancakeSwap 上兑换 NBARK，参与这场属于建设者的嘉年华。</p>
+        <p data-i18n="abstract.p4">牛马图腾象征的是脚踏实地、负重前行的精神。它不是嘲讽，而是勋章——是对每一位推动 ARK 文明前行的贡献者最诚挚的致敬。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISION ============ -->
+<section id="vision" class="section section-dark">
+  <div class="container">
+    <div class="doc-block reveal">
+      <div class="section-label section-label-gold" data-i18n="vision.label">02 · 愿景</div>
+      <h2 class="section-title section-title-light" data-i18n="vision.title">为什么是牛马</h2>
+      <div class="doc-body">
+        <p data-i18n="vision.p1">ARK 的愿景是成为 AI 时代的 Android、Alipay 与 AWS 的结合体——一片让无数开发者培育 AI 插件的肥沃土壤，一个解决 AI 协作中信任与结算问题的中枢，一座汇聚全球算力资源的灯塔。</p>
+        <p data-i18n="vision.p2">但伟大的文明从不是靠一两个人建起来的。ARK 方舟公民不等待中心权力分配公平，而是让公平自我演算出来。这背后，是无数人像牛马一样踏实做事、默默耕耘。</p>
+        <p data-i18n="vision.p3">NBARK 要做的，就是把这份「牛马精神」链上化、代币化、永久化。</p>
+        <div class="vision-cards">
+          <div class="vision-card">
+            <div class="vision-num" data-i18n="vision.card1.title">致敬</div>
+            <p data-i18n="vision.card1.desc">感谢商学院每一位内容创作者、推广者、技术支持者——你们是 ARK 文明的基石。</p>
+          </div>
+          <div class="vision-card">
+            <div class="vision-num" data-i18n="vision.card2.title">连结</div>
+            <p data-i18n="vision.card2.desc">NBARK 与 ARK 双向锚定，底池以 NBARK/ARK 交易对搭建，让两个代币生态深度融合。</p>
+          </div>
+          <div class="vision-card">
+            <div class="vision-num" data-i18n="vision.card3.title">永续</div>
+            <p data-i18n="vision.card3.desc">合约部署后抛弃权限，总量固定不可增发，LP 锁仓——交给社群，交给时间。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOKENOMICS ============ -->
+<section id="tokenomics" class="section">
+  <div class="container">
+    <div class="doc-block reveal">
+      <div class="section-label" data-i18n="tokenomics.label">03 · 代币机制</div>
+      <h2 class="section-title" data-i18n="tokenomics.title">代币经济模型</h2>
+      <div class="doc-body">
+
+        <h3 class="doc-h3" data-i18n="tokenomics.params">基本参数</h3>
+        <div class="param-table">
+          <div class="param-row"><span class="param-key" data-i18n="tokenomics.p.name">代币名称</span><span class="param-val" data-i18n="tokenomics.p.nameVal">最强牛马</span></div>
+          <div class="param-row"><span class="param-key" data-i18n="tokenomics.p.symbol">代号 (Symbol)</span><span class="param-val">NBARK</span></div>
+          <div class="param-row"><span class="param-key" data-i18n="tokenomics.p.chain">所在链</span><span class="param-val">BNB Chain (BSC)</span></div>
+          <div class="param-row"><span class="param-key" data-i18n="tokenomics.p.supply">总供应量</span><span class="param-val hl">13,000,000 NBARK</span></div>
+          <div class="param-row"><span class="param-key" data-i18n="tokenomics.p.decimals">精度 (Decimals)</span><span class="param-val">18</span></div>
+          <div class="param-row"><span class="param-key" data-i18n="tokenomics.p.standard">标准</span><span class="param-val">BEP-20 (ERC-20 兼容)</span></div>
+          <div class="param-row"><span class="param-key" data-i18n="tokenomics.p.mint">增发机制</span><span class="param-val" data-i18n="tokenomics.p.mintVal">无 · 永不增发</span></div>
+          <div class="param-row"><span class="param-key" data-i18n="tokenomics.p.owner">合约权限</span><span class="param-val" data-i18n="tokenomics.p.ownerVal">Owner 保留（未抛弃权限）</span></div>
+          <div class="param-row"><span class="param-key" data-i18n="tokenomics.p.tax">交易税</span><span class="param-val" data-i18n="tokenomics.p.taxVal">0%（无买卖税）</span></div>
+          <div class="param-row param-row-contract"><span class="param-key" data-i18n="tokenomics.p.addr">合约地址</span><span class="param-val"><code>0x37B31BFDCcDa6995920F4CD9Ca2FC06c86896e9C</code></span></div>
+          <div class="param-row param-row-contract"><span class="param-key">BscScan</span><span class="param-val"><a href="https://bscscan.com/address/0x37B31BFDCcDa6995920F4CD9Ca2FC06c86896e9C" target="_blank" rel="noopener" style="color:var(--gold-bright);text-decoration:underline;" data-i18n="tokenomics.p.bscscanVal">bscscan.com →</a></span></div>
+        </div>
+
+        <h3 class="doc-h3" data-i18n="tokenomics.alloc">分配方案</h3>
+        <p data-i18n="tokenomics.allocIntro">13,000,000 枚 NBARK 的分配遵循「社群优先、流动性为王」的原则：</p>
+
+        <div class="alloc-chart">
+          <div class="alloc-item">
+            <div class="alloc-bar-wrap">
+              <div class="alloc-label" data-i18n="tokenomics.alloc.lp">流动性底池 (NBARK/ARK LP)</div>
+              <div class="alloc-bar" style="--w:60%"><span class="alloc-pct">60%</span></div>
+            </div>
+            <div class="alloc-detail" data-i18n="tokenomics.alloc.lpDesc">7,800,000 NBARK — 部署后锁入 PancakeSwap V2 NBARK/ARK 交易对，LP Token 发送至黑洞地址销毁</div>
+          </div>
+          <div class="alloc-item">
+            <div class="alloc-bar-wrap">
+              <div class="alloc-label" data-i18n="tokenomics.alloc.airdrop">商学院贡献者空投</div>
+              <div class="alloc-bar alloc-bar-blue" style="--w:20%"><span class="alloc-pct">20%</span></div>
+            </div>
+            <div class="alloc-detail" data-i18n="tokenomics.alloc.airdropDesc">2,600,000 NBARK — 感谢 ARK 国际商学院内容创作者、推广者、技术支持者的付出，按贡献积分快照分发</div>
+          </div>
+          <div class="alloc-item">
+            <div class="alloc-bar-wrap">
+              <div class="alloc-label" data-i18n="tokenomics.alloc.team">创始团队</div>
+              <div class="alloc-bar alloc-bar-dark" style="--w:10%"><span class="alloc-pct">10%</span></div>
+            </div>
+            <div class="alloc-detail" data-i18n="tokenomics.alloc.teamDesc">1,300,000 NBARK — 初始部署与营运成本，锁仓 90 天后线性释放 180 天</div>
+          </div>
+          <div class="alloc-item">
+            <div class="alloc-bar-wrap">
+              <div class="alloc-label" data-i18n="tokenomics.alloc.game">牛马博弈 DApp 奖池</div>
+              <div class="alloc-bar alloc-bar-game" style="--w:10%"><span class="alloc-pct">10%</span></div>
+            </div>
+            <div class="alloc-detail" data-i18n="tokenomics.alloc.gameDesc">1,300,000 NBARK — 链上博弈游戏奖池，玩家支付 USDT 猜硬币正反面，赢即获得 NBARK 代币。详见 <a href="#game" style="color:var(--gold-bright);text-decoration:underline;" data-i18n="tokenomics.alloc.gameLink">牛马博弈</a> 章节</div>
+          </div>
+        </div>
+
+        <div class="alloc-total">
+          <span data-i18n="tokenomics.alloc.total">合计</span>
+          <span class="hl">13,000,000 NBARK = 100%</span>
+        </div>
+
+        <h3 class="doc-h3" data-i18n="tokenomics.buy">购买方式</h3>
+        <p data-i18n="tokenomics.buyP1">持有 ARK 代币的方舟公民，可直接在 PancakeSwap V2 上以 <strong>NBARK/ARK</strong> 交易对进行兑换。无需 KYC，无需许可，任何人皆可参与。</p>
+        <p data-i18n="tokenomics.buyP2">具体路径：在 PancakeSwap 选择 ARK → NBARK，输入数量，确认兑换。每笔交易 0 手续费（仅需支付 BSC 网络 Gas 费）。</p>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GAME DAPP ============ -->
+<section id="game" class="section section-dark">
+  <div class="container">
+    <div class="doc-block reveal">
+      <div class="section-label section-label-gold" data-i18n="game.label">04 · 牛马博弈</div>
+      <h2 class="section-title section-title-light" data-i18n="game.title">牛马博弈 DApp</h2>
+      <div class="doc-body">
+        <p data-i18n="game.p1">NBARK 总量的 <span class="hl">10%（1,300,000 枚）</span> 专门分配给一个链上博弈 DApp——<strong>牛马博弈</strong>。这不是抽奖，不是盲盒，而是一场最纯粹的 50/50 概率对决：猜硬币正反面。</p>
+        <p data-i18n="game.p2">牛马精神的核心是「拼」。这个游戏把「拼」字链上化——你付出一点点 USDT，用运气博取 NBARK。赢了拿币走人，输了为社群国库做贡献。</p>
+
+        <h3 class="doc-h3" data-i18n="game.rules">游戏规则</h3>
+        <div class="game-rules">
+          <div class="rule-card">
+            <div class="rule-num">1</div>
+            <div class="rule-text">
+              <h4 data-i18n="game.r1.title">支付入场</h4>
+              <p data-i18n="game.r1.desc">每次游戏支付 <span class="hl">0.01 USDT</span>（BEP-20），授权合约扣款。</p>
+            </div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-num">2</div>
+            <div class="rule-text">
+              <h4 data-i18n="game.r2.title">选择正反面</h4>
+              <p data-i18n="game.r2.desc">玩家选择 <strong>正面</strong> 或 <strong>反面</strong>，提交至链上合约。</p>
+            </div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-num">3</div>
+            <div class="rule-text">
+              <h4 data-i18n="game.r3.title">链上随机数决定结果</h4>
+              <p data-i18n="game.r3.desc">合约使用 Chainlink VRF（可验证随机数）生成结果，<span class="hl">50% 胜率</span>，无法操纵。</p>
+            </div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-num">4</div>
+            <div class="rule-text">
+              <h4 data-i18n="game.r4.title">赢了拿币，输了贡献</h4>
+              <p data-i18n="game.r4.desc">猜对：获得当前奖励等级的 NBARK 数量，直接打入钱包。猜错：0.01 USDT 进入社群国库。</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="doc-h3" data-i18n="game.tier">奖励递减机制</h3>
+        <p data-i18n="game.tierIntro">奖池越少，奖励越少——这是通缩博弈的核心设计。早期参与者享受高奖励，后期参与者博取稀缺性：</p>
+
+        <div class="tier-table">
+          <div class="tier-header">
+            <div class="tier-col-tier" data-i18n="game.tierH.tier">奖励等级</div>
+            <div class="tier-col-pool" data-i18n="game.tierH.pool">奖池剩余量</div>
+            <div class="tier-col-reward" data-i18n="game.tierH.reward">赢一次获得</div>
+            <div class="tier-col-cost" data-i18n="game.tierH.cost">单次成本</div>
+            <div class="tier-col-ratio" data-i18n="game.tierH.ratio">每币成本</div>
+          </div>
+          <div class="tier-row tier-row-active">
+            <div class="tier-col-tier"><span class="tier-badge tier-badge-gold">T1</span></div>
+            <div class="tier-col-pool">&gt; 100,000</div>
+            <div class="tier-col-reward"><span class="hl">100 NBARK</span></div>
+            <div class="tier-col-cost">0.01 USDT</div>
+            <div class="tier-col-ratio">≈ $0.0002</div>
+          </div>
+          <div class="tier-row">
+            <div class="tier-col-tier"><span class="tier-badge tier-badge-blue">T2</span></div>
+            <div class="tier-col-pool">≤ 100,000</div>
+            <div class="tier-col-reward"><span class="hl">10 NBARK</span></div>
+            <div class="tier-col-cost">0.01 USDT</div>
+            <div class="tier-col-ratio">≈ $0.002</div>
+          </div>
+          <div class="tier-row">
+            <div class="tier-col-tier"><span class="tier-badge tier-badge-amber">T3</span></div>
+            <div class="tier-col-pool">≤ 10,000</div>
+            <div class="tier-col-reward"><span class="hl">1 NBARK</span></div>
+            <div class="tier-col-cost">0.01 USDT</div>
+            <div class="tier-col-ratio">≈ $0.02</div>
+          </div>
+          <div class="tier-row">
+            <div class="tier-col-tier"><span class="tier-badge tier-badge-dim">T4</span></div>
+            <div class="tier-col-pool">≤ 1,000</div>
+            <div class="tier-col-reward"><span class="hl">0.1 NBARK</span></div>
+            <div class="tier-col-cost">0.01 USDT</div>
+            <div class="tier-col-ratio">≈ $0.2</div>
+          </div>
+        </div>
+
+        <p style="margin-top:20px;font-size:0.85rem;color:var(--text-dim);" data-i18n="game.tierNote">※ 每币成本按 50% 胜率计算（平均每获得 1 枚需玩 2 次 = 0.02 USDT ÷ 奖励量）。奖池耗尽后游戏自动关闭。</p>
+
+        <h3 class="doc-h3" data-i18n="game.usdtTitle">USDT 收入用途</h3>
+        <p data-i18n="game.usdtIntro">玩家支付的 USDT 不进任何人私人口袋，全部进入<strong>社群国库</strong>，用途包括：</p>
+        <div class="usdt-flow">
+          <div class="usdt-item">
+            <div class="usdt-pct">50%</div>
+            <p data-i18n="game.usdt1">回购 ARK 代币并销毁，支撑 ARK 生态价值</p>
+          </div>
+          <div class="usdt-item">
+            <div class="usdt-pct">30%</div>
+            <p data-i18n="game.usdt2">回购 NBARK 注入底池，增加流动性深度</p>
+          </div>
+          <div class="usdt-item">
+            <div class="usdt-pct">20%</div>
+            <p data-i18n="game.usdt3">社群运营基金（活动、推广、开发激励）</p>
+          </div>
+        </div>
+
+        <div class="game-note">
+          <div class="game-note-label" data-i18n="game.techLabel">技术实现</div>
+          <div class="game-note-body">
+            <p data-i18n="game.tech1"><strong>随机数:</strong> Chainlink VRF v2（链上可验证随机数，杜绝操纵）</p>
+            <p data-i18n="game.tech2"><strong>支付代币:</strong> USDT (BEP-20) — <code>0x55d398326f99059fF775485246999027B3197955</code></p>
+            <p data-i18n="game.tech3"><strong>奖池管理:</strong> 合约自动追踪剩余量，到达阈值自动降级奖励</p>
+            <p data-i18n="game.tech4"><strong>前端:</strong> DApp 网页，连接 MetaMask / WalletConnect 直接游玩</p>
+            <p data-i18n="game.tech5"><strong>透明度:</strong> 每笔游戏记录上链，奖池余额可实时查询</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIQUIDITY ============ -->
+<section id="liquidity" class="section">
+  <div class="container">
+    <div class="doc-block reveal">
+      <div class="section-label" data-i18n="liq.label">05 · 底池设计</div>
+      <h2 class="section-title section-title-light" data-i18n="liq.title">NBARK / ARK 双代币底池</h2>
+      <div class="doc-body">
+        <p data-i18n="liq.p1">NBARK 选择以 ARK 而非 USDT/BNB 作为计价代币搭建底池，这是一个深思熟虑的设计：</p>
+
+        <div class="liq-grid">
+          <div class="liq-card">
+            <div class="liq-icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <h4 data-i18n="liq.c1.title">生态内循环</h4>
+            <p data-i18n="liq.c1.desc">底池以 ARK 计价，意味着 NBARK 的价值直接与 ARK 生态绑定。买 NBARK 需要 ARK，卖 NBARK 获得 ARK——价值在 ARK 文明内部流转，不外溢。</p>
+          </div>
+          <div class="liq-card">
+            <div class="liq-icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h4 data-i18n="liq.c2.title">LP 永久锁仓</h4>
+            <p data-i18n="liq.c2.desc">初始流动性注入后，LP Token 将发送至黑洞地址 (0x000...dEaD) 永久销毁。任何人——包括创始人——都无法撤走底池资金。</p>
+          </div>
+          <div class="liq-card">
+            <div class="liq-icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h4 data-i18n="liq.c3.title">恒定乘积定价</h4>
+            <p data-i18n="liq.c3.desc">采用 PancakeSwap V2 AMM 模型，NBARK 价格 = 池中 ARK 数量 ÷ NBARK 数量。随着 ARK 买入增加，NBARK 价格自然上升，反之亦然。</p>
+          </div>
+          <div class="liq-card">
+            <div class="liq-icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h4 data-i18n="liq.c4.title">信任继承</h4>
+            <p data-i18n="liq.c4.desc">ARK 代币合约已通过 CertiK 审计（95分），所有核心合约开源且抛弃权限。NBARK 底池以 ARK 为基石，天然继承 ARK 的安全共识。</p>
+          </div>
+        </div>
+
+        <div class="liq-note">
+          <div class="liq-note-label" data-i18n="liq.techLabel">技术参数</div>
+          <div class="liq-note-body">
+            <p data-i18n="liq.tech1"><strong>DEX:</strong> PancakeSwap V2 (BSC)</p>
+            <p data-i18n="liq.tech2"><strong>交易对:</strong> NBARK / ARK</p>
+            <p data-i18n="liq.tech3"><strong>NBARK 代币合约:</strong> <code>0x37B31BFDCcDa6995920F4CD9Ca2FC06c86896e9C</code></p>
+            <p data-i18n="liq.tech4"><strong>ARK 代币合约:</strong> <code>0xCae117ca6Bc8A341D2E7207F30E180f0e5618B9D</code></p>
+            <p data-i18n="liq.tech5"><strong>初始 LP 比例:</strong> 部署时确定，以当时 ARK 链上价格为基准</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section id="roadmap" class="section">
+  <div class="container">
+    <div class="doc-block reveal">
+      <div class="section-label" data-i18n="roadmap.label">06 · 路线图</div>
+      <h2 class="section-title" data-i18n="roadmap.title">发展计划</h2>
+      <div class="doc-body">
+        <div class="roadmap-timeline">
+          <div class="roadmap-phase">
+            <div class="phase-marker"><span class="phase-dot"></span></div>
+            <div class="phase-content">
+              <div class="phase-label" data-i18n="roadmap.p1.label">Phase 1 · 启航</div>
+              <h4 data-i18n="roadmap.p1.title">合约部署 · 底池搭建</h4>
+              <p data-i18n="roadmap.p1.desc">NBARK 合约部署至 BSC，抛弃合约权限。注入 NBARK/ARK 初始流动性，LP Token 销毁至黑洞。牛马博弈 DApp 合约同步部署，1,300,000 NBARK 注入奖池。</p>
+            </div>
+          </div>
+          <div class="roadmap-phase">
+            <div class="phase-marker"><span class="phase-dot"></span></div>
+            <div class="phase-content">
+              <div class="phase-label" data-i18n="roadmap.p2.label">Phase 2 · 致敬</div>
+              <h4 data-i18n="roadmap.p2.title">商学院空投 · 社群启动</h4>
+              <p data-i18n="roadmap.p2.desc">向 ARK 国际商学院贡献者快照空投 20% NBARK。开放社群入口，发布任务激励计划，启动 NBARK 持有者专属频道。</p>
+            </div>
+          </div>
+          <div class="roadmap-phase">
+            <div class="phase-marker"><span class="phase-dot"></span></div>
+            <div class="phase-content">
+              <div class="phase-label" data-i18n="roadmap.p3.label">Phase 3 · 博弈</div>
+              <h4 data-i18n="roadmap.p3.title">牛马博弈上线 · 生态融合</h4>
+              <p data-i18n="roadmap.p3.desc">牛马博弈 DApp 正式开放游玩，T1 奖励 100 NBARK/次。USDT 收入开始回购 ARK 与 NBARK，形成正向循环。与 ARK 生态深度整合，探索 NBARK 在 ARK DAO 治理中的辅助权益。</p>
+            </div>
+          </div>
+          <div class="roadmap-phase">
+            <div class="phase-marker"><span class="phase-dot"></span></div>
+            <div class="phase-content">
+              <div class="phase-label" data-i18n="roadmap.p4.label">Phase 4 · 永续</div>
+              <h4 data-i18n="roadmap.p4.title">博弈奖池耗尽 · 完全自治</h4>
+              <p data-i18n="roadmap.p4.desc">博弈奖池释放完毕，DApp 转为纯娱乐模式或由社群提案续期。NBARK 进入完全社群驱动阶段，未来的一切发展方向由 NBARK 持有者共同决定。牛马精神，永续传承。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECURITY ============ -->
+<section id="security" class="section section-dark">
+  <div class="container">
+    <div class="doc-block reveal">
+      <div class="section-label section-label-gold" data-i18n="security.label">07 · 安全声明</div>
+      <h2 class="section-title section-title-light" data-i18n="security.title">安全与透明</h2>
+      <div class="doc-body">
+        <div class="security-list">
+          <div class="security-item">
+            <div class="security-check">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <h4 data-i18n="security.s1.title">总量固定，永不增发</h4>
+              <p data-i18n="security.s1.desc">NBARK 合约不包含 mint 函数，总供应量锁死在 13,000,000 枚。没有任何人可以增发。</p>
+            </div>
+          </div>
+          <div class="security-item">
+            <div class="security-check">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <h4 data-i18n="security.s2.title">合约权限管理</h4>
+              <p data-i18n="security.s2.desc">Owner 权限保留，用于后续底池搭建、空投分发等营运操作。合约不含 mint 函数，Owner 无法增发代币，仅可管理基本转帐权限。</p>
+            </div>
+          </div>
+          <div class="security-item">
+            <div class="security-check">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <h4 data-i18n="security.s3.title">LP 永久锁仓</h4>
+              <p data-i18n="security.s3.desc">初始流动性注入后，LP Token 发送至 0x000...dEaD 黑洞地址，永远无法撤回。底池安全由数学保证。</p>
+            </div>
+          </div>
+          <div class="security-item">
+            <div class="security-check">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <h4 data-i18n="security.s4.title">合约已部署 · BscScan 可验证</h4>
+              <p data-i18n="security.s4.desc">合约地址 <code>0x37B31BFDCcDa6995920F4CD9Ca2FC06c86896e9C</code> 已在 BscScan 上公开可查，部署交易、持有分布、转帐记录完全透明。</p>
+            </div>
+          </div>
+          <div class="security-item">
+            <div class="security-check">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <h4 data-i18n="security.s5.title">无交易税 · 无黑名单</h4>
+              <p data-i18n="security.s5.desc">合约不包含任何交易手续费税机制，不包含黑名单/暂停交易功能。买卖完全自由，代码即法律。</p>
+            </div>
+          </div>
+          <div class="security-item">
+            <div class="security-check">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <h4 data-i18n="security.s6.title">代码开源</h4>
+              <p data-i18n="security.s6.desc">合约源码完全公开，基于标准 OpenZeppelin BEP-20 实现，任何人可在 BscScan 上验证和审计。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="disclaimer">
+          <h4 data-i18n="security.disclaimerTitle">免责声明</h4>
+          <p data-i18n="security.disclaimerDesc">NBARK 是一枚社群纪念代币，不构成任何投资建议或收益承诺。加密货币市场具有高波动性，购买前请充分了解风险，仅投入你能承受损失的资金。NBARK 不代表 ARK 官方立场，是独立社群发起的致敬项目。适度参与，理性持有。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <img src="images/nbark-logo.png" alt="NBARK" class="footer-logo">
+      <div class="footer-text">
+        <div class="footer-brand" data-i18n="footer.brand">最强牛马 · NBARK</div>
+        <p data-i18n="footer.tagline">向 ARK 国际商学院每一位贡献者致敬</p>
+        <p class="footer-meta">BNB Chain (BSC) · BEP-20 · 13,000,000</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p data-i18n="footer.copyright">© 2026 NBARK · 最强牛马白皮书 V1.0 · 本文档仅供社群参考，不构成投资建议</p>
+    </div>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
